@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Self-hosted variable fonts (latin subset) ---------- */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/manrope-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('/fonts/sora-var.woff2') format('woff2');
+}
+
+:root {
+  --font-sans: 'Manrope';
+  --font-display: 'Sora';
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-navy-950 antialiased;
+  }
+  ::selection {
+    @apply bg-teal-500/80 text-white;
+  }
+  /* Visible focus outlines for keyboard users (WCAG 2.4.7) */
+  :focus-visible {
+    @apply outline-none ring-2 ring-teal-500 ring-offset-2 ring-offset-white rounded-md;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Glassmorphism panels */
+  .glass-dark {
+    @apply bg-white/[0.06] backdrop-blur-md border border-white/15 shadow-glass;
+  }
+  .glass-light {
+    @apply bg-white/70 backdrop-blur-md border border-white/60 shadow-glass;
+  }
+
+  /* Primary (teal) and accent (gold) buttons with glow hover */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-teal-500 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-navy-950 transition-all duration-300 hover:bg-teal-400 hover:shadow-glow hover:scale-[1.03] active:scale-100;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-navy-950 transition-all duration-300 hover:bg-gold-400 hover:shadow-glow-gold hover:scale-[1.03] active:scale-100;
+  }
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/40 bg-white/5 px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white backdrop-blur-sm transition-all duration-300 hover:border-white hover:bg-white/15 hover:scale-[1.03] active:scale-100;
+  }
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-navy-900/20 bg-transparent px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-navy-900 transition-all duration-300 hover:border-teal-600 hover:text-teal-600 hover:scale-[1.03] active:scale-100;
+  }
+
+  /* Section heading block */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-teal-600;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block h-px w-8 bg-teal-500;
+  }
+
+  /* Nav link underline animation */
+  .nav-link {
+    @apply relative py-2 text-sm font-semibold text-navy-100/90 transition-colors duration-200 hover:text-white;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-teal-400 to-gold-400 transition-transform duration-300;
+  }
+  .nav-link:hover::after,
+  .nav-link.nav-active::after {
+    @apply scale-x-100;
+  }
+  .nav-link.nav-active {
+    @apply text-white;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 bg-clip-text text-transparent;
+  }
+  .text-gradient-teal {
+    @apply bg-gradient-to-r from-teal-400 to-teal-600 bg-clip-text text-transparent;
+  }
+
+  /* Scroll-reveal (paired with the Reveal component / IntersectionObserver).
+     Fast, snappy timing — 450ms, short travel. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Word-by-word heading animation (AnimatedText) — fast stagger */
+.at-heading .at-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+  will-change: opacity, transform;
+}
+.at-heading .at-word.at-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.at-heading .at-word::after {
+  content: '\00A0'; /* preserve word spacing */
+}
+.at-heading .at-word:last-child::after {
+  content: '';
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-heading .at-word {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Instagram official embed — keep responsive inside our cards */
+.ig-embed-wrap .instagram-media,
+.ig-embed-wrap iframe.instagram-media {
+  width: calc(100% - 2px) !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 1px !important;
+}
+
+/* Subtle floating particles for the hero (CSS-only, GPU friendly) */
+.particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.5);
+  animation: float-particle 11s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes float-particle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(0, -18px, 0);
+    opacity: 0.85;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .particle {
+    animation: none;
+  }
+}

@@ -1,0 +1,5 @@
+# robots.txt — Al Rushd Employment & Consultancy (https://alrushd.example.com)
+User-agent: *
+Allow: /
+
+Sitemap: https://alrushd.example.com/sitemap.xml
